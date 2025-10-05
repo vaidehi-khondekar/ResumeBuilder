@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSync - Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1><b> Resume Builder</b></h1>
+        <p>Enter your details below to generate a professional resume.</p>
+    </header>
+
+    <main>
+        <div id="input-form">
+            <h2>Your Details</h2>
+            <form id="resume-form">
+
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="title">Professional Title:</label>
+                    <input type="text" id="title" name="title" placeholder="e.g., Aspiring Web Developer">
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" name="phone">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Online Profiles</legend>
+                    <label for="linkedin">LinkedIn ID:</label>
+                    <input type="text" id="linkedin" name="linkedin" placeholder="e.g., in/yourname">
+
+                    <label for="github">GitHub ID:</label>
+                    <input type="text" id="github" name="github" placeholder="e.g., github.com/yourusername">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Education</legend>
+                    <div id="education-fields">
+                        <div class="education-entry" data-index="1">
+                            <label for="school-1">School/University:</label>
+                            <input type="text" id="school-1" name="school-1" placeholder="e.g., Tech University">
+                            
+                            <label for="degree-1">Degree/Major:</label>
+                            <input type="text" id="degree-1" name="degree-1" placeholder="e.g., B.S. Computer Science">
+                            
+                            <label for="grad-date-1">Graduation Date (Year):</label>
+                            <input type="text" id="grad-date-1" name="grad-date-1" placeholder="e.g., 2025">
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <fieldset>
+                    <legend>
+                        Professional Experience
+                        <button type="button" class="add-btn" data-section="experience">+</button>
+                    </legend>
+                    <div id="experience-fields">
+                        <div class="experience-entry" data-index="1">
+                            <label for="job-title-1">Job Title:</label>
+                            <input type="text" id="job-title-1" name="job-title-1">
+                            
+                            <label for="company-1">Company/Organization:</label>
+                            <input type="text" id="company-1" name="company-1">
+
+                            <label for="job-dates-1">Dates (e.g., Jan 2023 - Present):</label>
+                            <input type="text" id="job-dates-1" name="job-dates-1">
+                            
+                            <label for="job-desc-1">Job Description (Bullet Points):</label>
+                            <textarea id="job-desc-1" name="job-desc-1" rows="4" placeholder="List key responsibilities/achievements, one per line."></textarea>
+                            <hr style="border: 0; border-top: 1px dotted #ccc; margin: 15px 0;">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>
+                        Key Projects
+                        <button type="button" class="add-btn" data-section="project">+</button>
+                    </legend>
+                    <div id="project-fields">
+                        <div class="project-entry" data-index="1">
+                            <label for="project-name-1">Project Name:</label>
+                            <input type="text" id="project-name-1" name="project-name-1">
+                            
+                            <label for="project-dates-1">Dates/Status:</label>
+                            <input type="text" id="project-dates-1" name="project-dates-1" placeholder="e.g., Oct 2023 | Completed">
+
+                            <label for="project-link-1">Link (Optional):</label>
+                            <input type="text" id="project-link-1" name="project-link-1" placeholder="e.g., github.com/myproject">
+                            
+                            <label for="project-desc-1">Description (Bullet Points):</label>
+                            <textarea id="project-desc-1" name="project-desc-1" rows="4" placeholder="List key technologies and achievements, one per line."></textarea>
+                            <hr style="border: 0; border-top: 1px dotted #ccc; margin: 15px 0;">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Key Skills</legend>
+                    <textarea id="skills" name="skills" rows="3" placeholder="List skills separated by commas, e.g., HTML, CSS, JavaScript, Git, Python"></textarea>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Hobbies & Interests</legend>
+                    <textarea id="hobbies" name="hobbies" rows="2" placeholder="e.g., Competitive coding, running, reading sci-fi"></textarea>
+                </fieldset>
+
+            </form>
+            <div class="actions">
+                <button id="print-btn">Download/Print Resume</button>
+            </div>
+        </div>
+
+        <div id="resume-container">
+            <h2>Live Preview</h2>
+            <div id="resume-preview">
+                <p class="placeholder-text">Fill out the form to see your resume here.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

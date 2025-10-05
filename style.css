@@ -1,0 +1,253 @@
+/* ========================================================= */
+/* 1. Global & Layout Reset */
+/* ========================================================= */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif; 
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    color: #333;
+    line-height: 1.5;
+}
+
+header {
+    background-color: #004d99;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+main {
+    display: flex;
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 0 20px;
+    gap: 40px;
+}
+
+/* --- Input Form Styling --- */
+#input-form {
+    flex: 1; 
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+fieldset {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+/* NEW: Add Button Styling */
+.add-btn {
+    background-color: #009933;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    margin-left: 10px;
+    float: right; 
+    vertical-align: middle;
+    transition: background-color 0.2s;
+}
+
+.add-btn:hover {
+    background-color: #007722;
+}
+
+fieldset legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+legend {
+    font-weight: bold;
+    color: #004d99;
+    padding: 0 10px;
+}
+
+input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 95%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#print-btn {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* ========================================================= */
+/* 2. Resume Preview Structure & Professional Styling */
+/* ========================================================= */
+
+#resume-container {
+    flex: 1.8;
+}
+
+#resume-preview {
+    background: white;
+    padding: 40px;
+    min-height: 700px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+/* Header/Contact Block */
+.resume-header {
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #004d99;
+}
+
+.resume-header h1 {
+    margin: 0;
+    font-size: 2.8em;
+    color: #222;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.resume-header p {
+    margin: 5px 0 10px 0;
+    font-size: 1.1em;
+    font-weight: 400;
+    color: #555;
+}
+
+.contact-info {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.contact-info a {
+    color: #004d99;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+/* Section Titles (Experience, Projects, Education, Skills, Hobbies) */
+.section-title {
+    color: #004d99;
+    font-size: 1.4em;
+    font-weight: 700;
+    margin: 30px 0 10px 0;
+    padding-bottom: 3px;
+    border-bottom: 2px solid #ccc;
+}
+
+/* Entry Layouts (Experience, Projects, Education) */
+.experience-entry, .education-entry, .project-entry {
+    margin-bottom: 15px;
+}
+
+.experience-entry h4, .education-entry h4, .project-entry h4 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.05em;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+}
+
+.experience-entry h4 span:last-child, .project-entry h4 span:last-child {
+    font-style: italic;
+    font-weight: 400;
+    color: #666;
+}
+
+/* Specific Project Link Style */
+.project-link {
+    font-size: 0.9em;
+    color: #004d99;
+    text-decoration: none;
+    display: block;
+    margin: 2px 0 5px 0;
+}
+
+/* Bullet Points */
+.experience-entry ul, .project-entry ul {
+    margin-top: 5px;
+    padding-left: 20px;
+    list-style-type: disc;
+    font-size: 0.9em;
+}
+
+.experience-entry li, .project-entry li {
+    margin-bottom: 5px;
+}
+
+
+/* Skills Styling */
+.skills-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skills-list li {
+    background-color: #f0f8ff;
+    border: 1px solid #cce0ff;
+    padding: 5px 12px;
+    border-radius: 3px;
+    font-size: 0.9em;
+    color: #004d99;
+    font-weight: 500;
+}
+
+/* Hobbies Styling */
+.hobbies-text {
+    padding: 5px 0;
+    font-size: 0.95em;
+    color: #555;
+    font-style: italic; /* Added italics for subtlety */
+}
+
+/* ========================================================= */
+/* 3. Print Media Query */
+/* ========================================================= */
+@media print {
+    /* Hide all interface elements */
+    #input-form, header, .actions, #resume-container h2 {
+        display: none !important;
+    }
+
+    #resume-preview {
+        box-shadow: none;
+        border: none;
+        min-height: auto;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        font-size: 11pt;
+    }
+    
+    /* Ensure colors are high-contrast black/white for printing */
+    .resume-header, .section-title, .project-link {
+        border-color: #000 !important;
+        color: #000 !important;
+    }
+    .contact-info a {
+        color: #000;
+        text-decoration: underline;
+    }
+}
